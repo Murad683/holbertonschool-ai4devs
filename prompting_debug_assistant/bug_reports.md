@@ -21,7 +21,7 @@
 ## Bug Report - bug4.js
 - **Summary**: The program crashes on orders without delivery information.
 - **Root Cause**: The code read `order.delivery.fee` without checking that `order.delivery` exists.
-- **Resolution**: AI suggestion, no manual edits.
+- **Resolution**: Changed to `order.delivery?.fee ?? DEFAULT_FEE`. `?.` returns `undefined` instead of crashing when `delivery` is missing, and `??` then applies the default fee. AI suggestion, no manual edits. The alternative with `||` was tested and rejected. After the fix, the three orders give `33`, `50` and `20` as expected.
 
 ```diff
 -  const fee = order.delivery.fee;
@@ -33,7 +33,7 @@
 ## Bug Report - bug5.c
 - **Summary**: The sum of `{1, 2, 3, 4, 5}` is `3` instead of `15`.
 - **Root Cause**: An array parameter is a pointer in C, so `sizeof(numbers)` gives the size of the pointer and the computed length is 2.
-- **Resolution**: AI suggestion, no manual edits.
+- **Resolution**: Computed the length in `main`, where `numbers` is still an array, and passed it to `array_sum` as a second parameter. AI suggestion, no manual edits. After the fix, the program prints `15` and GCC gives no warning.
 
 ```diff
 -int array_sum(int numbers[])
